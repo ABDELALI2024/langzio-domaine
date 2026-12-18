@@ -74,9 +74,9 @@ function HeroArtwork() {
       <div className="art-center"><Globe2 size={58} strokeWidth={1.15} /><span>WORLDWIDE<br />BY DESIGN</span></div>
       <div className="language-chip chip-en"><span className="chip-dot" />Hello <small>EN</small></div>
       <div className="language-chip chip-fr">Bonjour <small>FR</small></div>
-      <div className="language-chip chip-ja">こんにちは <small>JP</small></div>
+      <div className="language-chip chip-ja">Konnichiwa <small>JP</small></div>
       <div className="language-chip chip-es">Hola <small>ES</small></div>
-      <div className="language-chip chip-ar">مرحبا <small>AR</small></div>
+      <div className="language-chip chip-ar">Marhaba <small>AR</small></div>
       <div className="art-caption"><span className="caption-line" />LANGUAGE HAS NO BORDERS</div>
       <div className="art-index">01 — 05</div>
     </div>
