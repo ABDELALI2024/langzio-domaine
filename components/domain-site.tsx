@@ -1,35 +1,21 @@
-'use client'
-
-import { useState } from 'react'
+import Link from 'next/link'
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  AudioLines,
   BookOpenText,
   BrainCircuit,
   Check,
   Globe2,
   Languages,
-  Menu,
   MessageCircleMore,
   Network,
   PanelsTopLeft,
   Sparkles,
-  X,
 } from 'lucide-react'
-
-const mailto =
-  'mailto:abdelali.domains@gmail.com?subject=Langzio.com%20Acquisition%20Inquiry&body=Hello%2C%0A%0AI%20am%20interested%20in%20acquiring%20Langzio.com.%0A%0APlease%20provide%20further%20information%20about%20its%20availability%20and%20acquisition%20terms.%0A%0ABest%20regards%2C'
-
-const opportunities = [
-  { icon: Languages, title: 'AI translation', description: 'AI-powered translation, intelligent translators and multilingual content solutions.' },
-  { icon: BookOpenText, title: 'Language learning', description: 'Digital courses, vocabulary apps, pronunciation tools and interactive learning.' },
-  { icon: PanelsTopLeft, title: 'LanguageTech SaaS', description: 'Cloud platforms and multilingual software services built to scale.' },
-  { icon: MessageCircleMore, title: 'Conversational AI', description: 'Language-practice applications, AI assistants and intelligent communication.' },
-  { icon: Network, title: 'Localization technology', description: 'Website localization, multilingual content and global digital experiences.' },
-  { icon: Sparkles, title: 'EdTech & education', description: 'Online language education and personalized digital learning platforms.' },
-]
+import { homeFaqs } from '@/lib/faqs'
+import { inquiryMailto } from '@/lib/site'
+import { useCases, type UseCaseIcon } from '@/lib/content/use-cases'
 
 const benefits = [
   { title: 'Memorable identity', description: 'A distinctive, easy-to-brand name for a modern international technology company.' },
@@ -40,31 +26,52 @@ const benefits = [
   { title: 'A premium digital asset', description: 'A focused brand opportunity in the expanding language technology landscape.' },
 ]
 
-const faqs = [
-  ['What is Langzio.com?', 'Langzio.com is a .COM domain name offered for acquisition, with potential applications in language technology, AI translation, language learning and multilingual communication.'],
-  ['Who could use Langzio.com?', 'AI translation startups, language learning companies, LanguageTech platforms, conversational AI businesses, localization software providers and multilingual SaaS companies could consider the name.'],
-  ['Is Langzio.com suitable for an AI translation platform?', 'Its short, modern and language-oriented identity makes it a potential brand for AI translation and intelligent multilingual communication products.'],
-  ['Could Langzio.com be used for a language learning application?', 'It could be considered for language learning applications, pronunciation tools, vocabulary platforms and interactive digital education.'],
-  ['Is Langzio.com suitable for international businesses?', 'The .COM extension and brandable name make it suitable for consideration by companies targeting international and multilingual audiences.'],
-  ['Is Langzio.com available for acquisition?', 'The domain is offered for sale. Contact the owner to confirm current availability and acquisition terms.'],
-  ['How can I acquire Langzio.com?', 'Contact the domain owner directly at abdelali.domains@gmail.com to discuss a potential acquisition.'],
+const resources = [
+  {
+    index: '01',
+    href: '/domain',
+    title: 'Domain profile',
+    description:
+      'A complete fact sheet: what Langzio.com is, what the name communicates, who it fits and how acquisition works.',
+  },
+  {
+    index: '02',
+    href: '/use-cases',
+    title: 'Use cases',
+    description:
+      'Six potential directions — from AI translation to language learning, localization and education technology.',
+  },
+  {
+    index: '03',
+    href: '/guides',
+    title: 'Guides',
+    description:
+      'Practical guides to naming and buying a domain for language technology and education products.',
+  },
+  {
+    index: '04',
+    href: '/glossary',
+    title: 'Glossary',
+    description:
+      'Clear definitions of AI translation, localization, large language models and domain-name terms.',
+  },
 ]
 
+const iconMap: Record<UseCaseIcon, typeof Languages> = {
+  languages: Languages,
+  book: BookOpenText,
+  panel: PanelsTopLeft,
+  chat: MessageCircleMore,
+  network: Network,
+  sparkles: Sparkles,
+}
+
 const mailLink = (label: string, className: string, icon = true) => (
-  <a className={className} href={mailto} aria-label={`${label} — email the domain owner`}>
+  <a className={className} href={inquiryMailto()} aria-label={`${label} — email the domain owner`}>
     {label}
     {icon && <ArrowUpRight aria-hidden="true" size={16} />}
   </a>
 )
-
-function Brand() {
-  return (
-    <a href="#top" className="brand" aria-label="Langzio.com home">
-      <span className="brand-mark" aria-hidden="true"><AudioLines size={19} /></span>
-      <span>langzio<span className="brand-dot">.</span></span>
-    </a>
-  )
-}
 
 function HeroArtwork() {
   return (
@@ -84,25 +91,8 @@ function HeroArtwork() {
 }
 
 export function DomainSite() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
   return (
-    <main id="top">
-      <header className="site-header">
-        <div className="nav-wrap">
-          <Brand />
-          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
-          <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Main navigation">
-            <a href="#opportunity" onClick={() => setMenuOpen(false)}>The opportunity</a>
-            <a href="#industries" onClick={() => setMenuOpen(false)}>Industries</a>
-            <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
-            {mailLink('Make an inquiry', 'nav-cta')}
-          </nav>
-        </div>
-      </header>
-
+    <>
       <section className="hero section-shell" aria-labelledby="hero-title">
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> PREMIUM DOMAIN FOR SALE</div>
@@ -148,15 +138,18 @@ export function DomainSite() {
             <p>One name. Many possible futures. Explore where Langzio.com could take a language-focused business.</p>
           </div>
           <div className="industry-grid">
-            {opportunities.map(({ icon: Icon, title, description }, index) => (
-              <article className="industry-card" key={title}>
-                <div className="industry-card-top"><span className="industry-icon"><Icon size={19} strokeWidth={1.7} /></span><span className="industry-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span></div>
-                <span className="industry-index">0{index + 1} / 06</span>
-                <h3>{title}</h3><p>{description}</p>
-              </article>
-            ))}
+            {useCases.map((item, index) => {
+              const Icon = iconMap[item.icon]
+              return (
+                <article className="industry-card" key={item.id}>
+                  <div className="industry-card-top"><span className="industry-icon"><Icon size={19} strokeWidth={1.7} /></span><span className="industry-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span></div>
+                  <span className="industry-index">0{index + 1} / 06</span>
+                  <h3>{item.title}</h3><p>{item.summary}</p>
+                </article>
+              )
+            })}
           </div>
-          <p className="possibility-note"><span>*</span> These are potential applications for the domain name, not existing products, services or businesses included in the sale.</p>
+          <p className="possibility-note"><span>*</span> These are potential applications for the domain name, not existing products, services or businesses included in the sale. <Link href="/use-cases">Explore the use cases in detail</Link>.</p>
         </div>
       </section>
 
@@ -170,7 +163,7 @@ export function DomainSite() {
           <p className="eyebrow section-eyebrow">FOR BUILDERS OF WHAT&apos;S NEXT</p>
           <h2>Building the future<br />of language <span>technology?</span></h2>
           <p>Every great global product needs a memorable name. Langzio.com offers a distinctive branding opportunity for teams developing AI translation, multilingual communication, language learning and intelligent language solutions.</p>
-          <div className="buyer-tags"><span>Founders & CEOs</span><span>Product leaders</span><span>LanguageTech teams</span><span>Strategic buyers</span></div>
+          <div className="buyer-tags"><span>Founders &amp; CEOs</span><span>Product leaders</span><span>LanguageTech teams</span><span>Strategic buyers</span></div>
           {mailLink('Explore acquisition opportunity', 'text-link')}
         </div>
       </section>
@@ -184,9 +177,31 @@ export function DomainSite() {
       </section>
 
       <section className="faq-section section-shell" id="faq">
-        <div className="faq-intro"><p className="eyebrow section-eyebrow">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p>Clear information for teams considering Langzio.com.</p></div>
+        <div className="faq-intro"><p className="eyebrow section-eyebrow">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p>Clear information for teams considering Langzio.com.</p><Link className="faq-all-link" href="/faq">See all questions <ArrowRight size={14} aria-hidden="true" /></Link></div>
         <div className="faq-list">
-          {faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<span className="faq-plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}
+          {homeFaqs.map((faq) => <details className="faq-item" key={faq.id}><summary>{faq.question}<span className="faq-plus" aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}
+        </div>
+      </section>
+
+      <section className="resource-section" id="resources" aria-labelledby="resources-title">
+        <div className="section-shell">
+          <div className="resource-heading">
+            <div>
+              <p className="eyebrow section-eyebrow">RESOURCES</p>
+              <h2 id="resources-title">Understand the domain <span>in depth.</span></h2>
+            </div>
+            <p>Fact sheet, naming guides and plain-language definitions for teams evaluating Langzio.com.</p>
+          </div>
+          <div className="resource-grid">
+            {resources.map((resource) => (
+              <Link href={resource.href} className="resource-card" key={resource.href}>
+                <span className="resource-index">{resource.index}</span>
+                <h3>{resource.title}</h3>
+                <p>{resource.description}</p>
+                <span className="resource-more">Explore <ArrowRight size={14} aria-hidden="true" /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -196,8 +211,6 @@ export function DomainSite() {
           <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href="mailto:abdelali.domains@gmail.com">abdelali.domains@gmail.com<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary')}</div>
         </div>
       </section>
-
-      <footer className="site-footer"><div className="section-shell footer-inner"><Brand /><p>Langzio.com is a domain name offered for acquisition. No operating business, software or services are included.</p><span>© {new Date().getFullYear()} LANGZIO.COM</span></div></footer>
-    </main>
+    </>
   )
 }
