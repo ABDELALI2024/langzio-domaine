@@ -11,7 +11,7 @@ export const site = {
   brand: 'Langzio',
   domain: 'langzio.com',
   url: 'https://langzio.com',
-  email: 'abdelali.domains@gmail.com',
+  email: 'contact@langzio.com',
   language: 'en',
   locale: 'en_US',
   updated: SITE_UPDATED,
