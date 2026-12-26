@@ -1,3 +1,5 @@
+import { site } from '@/lib/site'
+
 export type Faq = {
   id: string
   question: string
@@ -57,7 +59,7 @@ export const faqs: Faq[] = [
     id: 'how-to-acquire',
     question: 'How can I acquire Langzio.com?',
     answer:
-      'Contact the domain owner directly at abdelali.domains@gmail.com to discuss a potential acquisition.',
+      `Contact the domain owner directly at ${site.email} to discuss a potential acquisition.`,
     onHome: true,
   },
   {

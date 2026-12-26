@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { homeFaqs } from '@/lib/faqs'
-import { inquiryMailto } from '@/lib/site'
+import { inquiryMailto, site } from '@/lib/site'
 import { useCases, type UseCaseIcon } from '@/lib/content/use-cases'
 
 const benefits = [
@@ -208,7 +208,7 @@ export function DomainSite() {
       <section className="contact-section" id="contact">
         <div className="section-shell contact-inner">
           <div><p className="eyebrow">START A CONVERSATION</p><h2>Every global idea<br />begins <span>somewhere.</span></h2><p>Interested in acquiring Langzio.com? Contact the domain owner to discuss current availability, acquisition terms and the transfer process.</p></div>
-          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href="mailto:abdelali.domains@gmail.com">abdelali.domains@gmail.com<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary')}</div>
+          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary')}</div>
         </div>
       </section>
     </>
