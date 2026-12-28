@@ -14,8 +14,9 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { homeFaqs } from '@/lib/faqs'
-import { inquiryMailto, site } from '@/lib/site'
+import { acquisitionMailto, inquiryMailto, offerMailto, site } from '@/lib/site'
 import { useCases, type UseCaseIcon } from '@/lib/content/use-cases'
+import { EscrowNote } from '@/components/escrow-note'
 
 const benefits = [
   { title: 'Memorable identity', description: 'A distinctive, easy-to-brand name for a modern international technology company.' },
@@ -66,8 +67,8 @@ const iconMap: Record<UseCaseIcon, typeof Languages> = {
   sparkles: Sparkles,
 }
 
-const mailLink = (label: string, className: string, icon = true) => (
-  <a className={className} href={inquiryMailto()} aria-label={`${label} — email the domain owner`}>
+const mailLink = (label: string, className: string, href: string, icon = true) => (
+  <a className={className} href={href} aria-label={`${label} — email the domain owner`}>
     {label}
     {icon && <ArrowUpRight aria-hidden="true" size={16} />}
   </a>
@@ -100,9 +101,12 @@ export function DomainSite() {
           <h1 id="hero-title">Langzio<span className="title-dot">.</span><span className="title-com">com</span></h1>
           <h2>One name.<br /><span>A world of languages.</span></h2>
           <p className="hero-description">A distinctive digital identity for the next generation of language learning, AI translation and global communication.</p>
-          <div className="hero-actions">
-            {mailLink('Acquire this domain', 'button button-primary')}
-            {mailLink('Make an offer', 'button button-secondary', false)}
+          <div className="hero-cta-group">
+            <div className="hero-actions">
+              {mailLink('Acquire this domain', 'button button-primary', acquisitionMailto())}
+              {mailLink('Make an offer', 'button button-secondary', offerMailto(), false)}
+            </div>
+            <EscrowNote />
           </div>
           <a className="scroll-cue" href="#opportunity"><span className="scroll-icon"><ArrowDown size={14} /></span> DISCOVER THE OPPORTUNITY</a>
         </div>
@@ -164,14 +168,14 @@ export function DomainSite() {
           <h2>Building the future<br />of language <span>technology?</span></h2>
           <p>Every great global product needs a memorable name. Langzio.com offers a distinctive branding opportunity for teams developing AI translation, multilingual communication, language learning and intelligent language solutions.</p>
           <div className="buyer-tags"><span>Founders &amp; CEOs</span><span>Product leaders</span><span>LanguageTech teams</span><span>Strategic buyers</span></div>
-          {mailLink('Explore acquisition opportunity', 'text-link')}
+          {mailLink('Explore acquisition opportunity', 'text-link', inquiryMailto())}
         </div>
       </section>
 
       <section className="acquisition-section" id="acquire">
         <div className="section-shell acquisition-inner">
           <div className="acquisition-copy"><p className="eyebrow"><span className="live-dot" /> A DISTINCTIVE DIGITAL ASSET</p><h2>Own <span>Langzio.com</span></h2><p>Looking for a distinctive domain for your next AI translation platform, language learning startup or multilingual technology business?</p><p>Langzio.com is offered for acquisition, subject to confirmation by the domain owner.</p></div>
-          <div className="acquisition-action">{mailLink('Acquire this domain', 'button button-light')}{mailLink('Make an offer', 'button button-outline-light', false)}<span>No asking price displayed. Inquire directly with the owner.</span></div>
+          <div className="acquisition-action">{mailLink('Acquire this domain', 'button button-light', acquisitionMailto())}{mailLink('Make an offer', 'button button-outline-light', offerMailto(), false)}<EscrowNote /><span>No asking price displayed. Inquire directly with the owner.</span></div>
           <span className="acquisition-watermark" aria-hidden="true">L</span>
         </div>
       </section>
@@ -208,7 +212,7 @@ export function DomainSite() {
       <section className="contact-section" id="contact">
         <div className="section-shell contact-inner">
           <div><p className="eyebrow">START A CONVERSATION</p><h2>Every global idea<br />begins <span>somewhere.</span></h2><p>Interested in acquiring Langzio.com? Contact the domain owner to discuss current availability, acquisition terms and the transfer process.</p></div>
-          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary')}</div>
+          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary', inquiryMailto())}</div>
         </div>
       </section>
     </>

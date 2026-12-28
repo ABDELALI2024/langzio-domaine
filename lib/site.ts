@@ -99,7 +99,6 @@ export const footerNav = [
   { href: '/guides', label: 'Guides' },
   { href: '/glossary', label: 'Glossary' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/ai-visibility', label: 'AI visibility tracker' },
 ] as const
 
 export function absoluteUrl(path = '/') {
@@ -107,10 +106,27 @@ export function absoluteUrl(path = '/') {
   return `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-const DEFAULT_SUBJECT = 'Langzio.com Acquisition Inquiry'
-const DEFAULT_BODY =
-  'Hello,\n\nI am interested in acquiring Langzio.com.\n\nPlease provide further information about its availability and acquisition terms.\n\nBest regards,'
+export const mailSubject = {
+  acquisition: 'Acquisition Inquiry - Langzio.com',
+  offer: 'Offer for Langzio.com',
+  inquiry: 'Inquiry about Langzio.com',
+} as const
 
-export function inquiryMailto(subject = DEFAULT_SUBJECT, body = DEFAULT_BODY) {
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+export const escrowNote = 'Secure transfer via Escrow.com available upon agreement.'
+
+function mailto(subject: string) {
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}`
 }
+
+export function acquisitionMailto() {
+  return mailto(mailSubject.acquisition)
+}
+
+export function offerMailto() {
+  return mailto(mailSubject.offer)
+}
+
+export function inquiryMailto(subject: string = mailSubject.inquiry) {
+  return mailto(subject)
+}
+
