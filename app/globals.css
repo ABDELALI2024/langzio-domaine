@@ -57,7 +57,7 @@ button { font: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
 .hero-cta-group { display: flex; flex-direction: column; gap: 12px; }
 .escrow-note { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: #93a2b7; font-size: 11px; line-height: 1.5; }
-.escrow-note svg { flex: 0 0 auto; margin-top: 1px; color: var(--cyan); opacity: .75; }
+.escrow-note svg { flex: 0 0 auto; margin-top: 1px; color: #5fbf9d; opacity: .9; }
 .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 12px; padding: 0 17px; border-radius: 7px; font-size: 13px; font-weight: 600; transition: transform .2s, background .2s, border-color .2s; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: var(--navy); background: var(--cyan); }

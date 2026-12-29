@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { acquisitionMailto, offerMailto, site } from '@/lib/site'
+import { inquiryMailto, site } from '@/lib/site'
 import { EscrowNote } from '@/components/escrow-note'
 
 export function PageCta({
@@ -24,7 +24,7 @@ export function PageCta({
         <div className="acquisition-action">
           <a
             className="button button-light"
-            href={acquisitionMailto()}
+            href={inquiryMailto()}
             aria-label="Acquire this domain — email the domain owner"
           >
             Acquire this domain
@@ -32,7 +32,7 @@ export function PageCta({
           </a>
           <a
             className="button button-outline-light"
-            href={offerMailto()}
+            href={inquiryMailto()}
             aria-label="Make an offer — email the domain owner"
           >
             Make an offer

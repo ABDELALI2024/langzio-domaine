@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { homeFaqs } from '@/lib/faqs'
-import { acquisitionMailto, inquiryMailto, offerMailto, site } from '@/lib/site'
+import { inquiryMailto, site } from '@/lib/site'
 import { useCases, type UseCaseIcon } from '@/lib/content/use-cases'
 import { EscrowNote } from '@/components/escrow-note'
 
@@ -103,8 +103,8 @@ export function DomainSite() {
           <p className="hero-description">A distinctive digital identity for the next generation of language learning, AI translation and global communication.</p>
           <div className="hero-cta-group">
             <div className="hero-actions">
-              {mailLink('Acquire this domain', 'button button-primary', acquisitionMailto())}
-              {mailLink('Make an offer', 'button button-secondary', offerMailto(), false)}
+              {mailLink('Acquire this domain', 'button button-primary', inquiryMailto())}
+              {mailLink('Make an offer', 'button button-secondary', inquiryMailto(), false)}
             </div>
             <EscrowNote />
           </div>
@@ -175,7 +175,7 @@ export function DomainSite() {
       <section className="acquisition-section" id="acquire">
         <div className="section-shell acquisition-inner">
           <div className="acquisition-copy"><p className="eyebrow"><span className="live-dot" /> A DISTINCTIVE DIGITAL ASSET</p><h2>Own <span>Langzio.com</span></h2><p>Looking for a distinctive domain for your next AI translation platform, language learning startup or multilingual technology business?</p><p>Langzio.com is offered for acquisition, subject to confirmation by the domain owner.</p></div>
-          <div className="acquisition-action">{mailLink('Acquire this domain', 'button button-light', acquisitionMailto())}{mailLink('Make an offer', 'button button-outline-light', offerMailto(), false)}<EscrowNote /><span>No asking price displayed. Inquire directly with the owner.</span></div>
+          <div className="acquisition-action">{mailLink('Acquire this domain', 'button button-light', inquiryMailto())}{mailLink('Make an offer', 'button button-outline-light', inquiryMailto(), false)}<EscrowNote /><span>No asking price displayed. Inquire directly with the owner.</span></div>
           <span className="acquisition-watermark" aria-hidden="true">L</span>
         </div>
       </section>
@@ -212,7 +212,7 @@ export function DomainSite() {
       <section className="contact-section" id="contact">
         <div className="section-shell contact-inner">
           <div><p className="eyebrow">START A CONVERSATION</p><h2>Every global idea<br />begins <span>somewhere.</span></h2><p>Interested in acquiring Langzio.com? Contact the domain owner to discuss current availability, acquisition terms and the transfer process.</p></div>
-          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary', inquiryMailto())}</div>
+          <div className="contact-card"><span className="contact-label">DOMAIN ACQUISITION INQUIRIES</span><a className="contact-email" href={inquiryMailto()}>{site.email}<ArrowUpRight size={16} /></a><div className="contact-rule" />{mailLink('Discuss a purchase', 'button button-primary', inquiryMailto())}</div>
         </div>
       </section>
     </>

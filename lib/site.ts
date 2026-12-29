@@ -106,27 +106,13 @@ export function absoluteUrl(path = '/') {
   return `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-export const mailSubject = {
-  acquisition: 'Acquisition Inquiry - Langzio.com',
-  offer: 'Offer for Langzio.com',
-  inquiry: 'Inquiry about Langzio.com',
-} as const
+export const escrowNote =
+  'Secure domain transfer available via Escrow.com (buyer protection & safe handover).'
 
-export const escrowNote = 'Secure transfer via Escrow.com available upon agreement.'
+export function inquiryMailto() {
+  const subject = `Inquiry regarding ${site.name}`
+  const body = `Hello Abdelali,\n\nI am interested in acquiring ${site.name}. Please share your pricing details and the Escrow transfer process.\n\nBest regards,`
 
-function mailto(subject: string) {
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}`
-}
-
-export function acquisitionMailto() {
-  return mailto(mailSubject.acquisition)
-}
-
-export function offerMailto() {
-  return mailto(mailSubject.offer)
-}
-
-export function inquiryMailto(subject: string = mailSubject.inquiry) {
-  return mailto(subject)
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 

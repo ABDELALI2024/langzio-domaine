@@ -1,4 +1,4 @@
-import { site } from '@/lib/site'
+import { escrowNote, site } from '@/lib/site'
 
 export type Faq = {
   id: string
@@ -60,6 +60,13 @@ export const faqs: Faq[] = [
     question: 'How can I acquire Langzio.com?',
     answer:
       `Contact the domain owner directly at ${site.email} to discuss a potential acquisition.`,
+    onHome: true,
+  },
+  {
+    id: 'escrow-transfer',
+    question: 'Can I use an escrow service to acquire Langzio.com?',
+    answer:
+      `${escrowNote} Escrow is optional and arranged directly with the owner — it is not automatic. Whether escrow is used, and how payment and transfer are handled, is agreed with the owner before the domain is transferred.`,
     onHome: true,
   },
   {
