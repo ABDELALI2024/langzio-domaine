@@ -289,7 +289,7 @@ export default function DomainProfilePage() {
                 Contact the owner
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a className="panel-mail" href={`mailto:${site.email}`}>
+              <a className="panel-mail" href={inquiryMailto()}>
                 {site.email}
               </a>
             </div>
