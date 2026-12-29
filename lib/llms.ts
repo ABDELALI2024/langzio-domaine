@@ -73,6 +73,7 @@ export function buildLlmsTxt() {
         'what-does-the-name-mean',
         'available-for-acquisition',
         'how-to-acquire',
+        'escrow-transfer',
         'is-langzio-a-business',
       ].includes(faq.id),
     )
